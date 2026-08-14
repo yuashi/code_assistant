@@ -9,7 +9,7 @@ from app.agent.graph import build_agent, run_agent
 
 st.set_page_config(page_title="Coding Assistant", layout="wide")
 st.title("🧑‍💻 Coding Assistant")
-st.caption("LangChain + LangGraph + RAG + MCP — repo exploration, code search, explanation, and bug fixing.")
+st.caption("Github Repo exploration, code search, explanation, and bug fixing.")
 
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = str(uuid.uuid4())
@@ -24,7 +24,11 @@ if "indexed" not in st.session_state:
 
 with st.sidebar:
     st.header("Repository")
-    mode = st.radio("Source", ["Clone GitHub URL", "Local path"], label_visibility="collapsed")
+    if config.IS_CLOUD_DEPLOYMENT:
+        mode = "Clone GitHub URL"
+        st.caption("Paste a public GitHub URL to clone and index it.")
+    else:
+        mode = st.radio("Source", ["Clone GitHub URL", "Local path"], label_visibility="collapsed")
 
     if mode == "Clone GitHub URL":
         repo_url = st.text_input("GitHub clone with https", placeholder="https://github.com/owner/repo.git")
