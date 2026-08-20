@@ -7,7 +7,7 @@ load_dotenv()
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
 IS_CLOUD_DEPLOYMENT = os.getenv("IS_CLOUD_DEPLOYMENT", "false").lower() == "true"
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")

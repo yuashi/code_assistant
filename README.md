@@ -80,8 +80,8 @@ Opens a local web UI to call `repo_tree`, `read_file`, `search_code`, and `write
 
 - Full re-index on every run (no incremental updates)
 - No git-aware tools (diff, blame, commit)
-- In-memory conversation checkpointing only (resets on restart)
-- No auth
+- Currenlty runs on free tier, therefore has access to limited tokens.
+- Deployed version cannot create repo, add/edit files in the user's local environment.
 
 ## Author
 

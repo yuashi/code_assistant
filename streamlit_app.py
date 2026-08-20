@@ -10,6 +10,13 @@ from app.agent.graph import build_agent, run_agent
 st.set_page_config(page_title="Coding Assistant", layout="wide")
 st.title("🧑‍💻 Coding Assistant")
 st.caption("Github Repo exploration, code search, explanation, and bug fixing.")
+st.info(
+    "‼️ This tool currently runs on a free tier.It might not work for large repositories. If you get an error about max token limit reached, clear the conversation and try again.\n\n"
+    "💡 **Want to edit files directly on your computer?**\n\n"
+    "Because Streamlit Cloud runs on a remote server, file modifications are restricted to temporary cloud storage. "
+    "To let the agent inspect and modify code directly on your local machine, run the app locally\n\n"
+    "Visit https://github.com/yuashi/code_assistant for more info"
+)
 
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = str(uuid.uuid4())
@@ -55,7 +62,7 @@ with st.sidebar:
     if st.session_state.repo_path:
         st.divider()
         st.write(f"**Active repo:** `{st.session_state.repo_path}`")
-        if st.button("Index for semantic search (RAG)", use_container_width=True):
+        if st.session_state.indexed == False and st.button("Index for semantic search (RAG)", use_container_width=True):
             with st.spinner("Chunking + embedding (local, free)..."):
                 n = index_repo(st.session_state.repo_path)
             st.session_state.indexed = True

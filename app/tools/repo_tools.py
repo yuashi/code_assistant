@@ -1,5 +1,6 @@
 import os
 import re
+import json
 from langchain_core.tools import tool
 from app import config
 
@@ -38,10 +39,33 @@ def read_file_contents(repo_path: str, relative_file_path: str, max_chars: int =
         return "Error: path escapes repo root, refused."
     if not os.path.isfile(full_path):
         return f"Error: {relative_file_path} is not a file."
-    with open(full_path, "r", errors="ignore") as f:
-        content = f.read(max_chars + 1)
+
+    # Special handling for Jupyter Notebooks
+    if relative_file_path.endswith('.ipynb'):
+        try:
+            with open(full_path, "r", encoding="utf-8", errors="ignore") as f:
+                notebook = json.load(f)
+            
+            parsed_cells = []
+            for idx, cell in enumerate(notebook.get("cells", [])):
+                cell_type = cell.get("cell_type", "code")
+                source = "".join(cell.get("source", []))
+                
+                if cell_type == "code":
+                    parsed_cells.append(f"# [In {idx}]\n{source}")
+                elif cell_type == "markdown":
+                    parsed_cells.append(f"''' [Markdown {idx}]\n{source}\n'''")
+            
+            content = "\n\n".join(parsed_cells)
+        except Exception as e:
+            return f"Error parsing notebook JSON: {e}"
+    else:
+        with open(full_path, "r", errors="ignore") as f:
+            content = f.read(max_chars + 1)
+
     if len(content) > max_chars:
         content = content[:max_chars] + "\n... (truncated)"
+        
     return content
 
 
